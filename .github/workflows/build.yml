@@ -1,0 +1,149 @@
+name: SOUIE release verification and packaging
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: souie-build-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: python tools/package_release.py verify-tag "$GITHUB_REF_NAME"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: node --check souie/ui/app.js
+      - run: python tests/ui_logic_smoke.py
+      - run: node tests/ui_mobile_smoke.cjs
+      - run: python desktop_launcher.py --self-test
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/ui_smoke.py
+      - run: python tests/ui_analytics_smoke.py
+  source-and-debian:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/build_zipapp.py
+      - run: python souie.pyz --version
+      - run: python tools/package_release.py source release/SOUIE-v1.0.0.zip
+      - run: python packaging/build_deb.py release/SOUIE-1.0.0-linux-all.deb
+      - run: |
+          dpkg-deb --info release/SOUIE-1.0.0-linux-all.deb
+          temp="$(mktemp -d)"
+          dpkg-deb -x release/SOUIE-1.0.0-linux-all.deb "$temp"
+          python "$temp/usr/share/souie/souie.pyz" verify examples/repair-lab -o "$temp/report.json"
+          python "$temp/usr/share/souie/desktop_launcher.py" --self-test
+          rm -rf "$temp"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SOUIE-source-and-debian
+          path: |
+            release/SOUIE-v1.0.0.zip
+            release/SOUIE-1.0.0-linux-all.deb
+          if-no-files-found: error
+  windows-native:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-build.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m PyInstaller --noconfirm --clean --onedir --windowed --name SOUIE --add-data "souie/ui:souie/ui" --collect-all webview desktop_launcher.py
+      - name: Verify compiled Windows executable
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath ".\dist\SOUIE\SOUIE.exe" -ArgumentList "--self-test" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { exit $p.ExitCode }
+          New-Item -ItemType Directory -Path release -Force | Out-Null
+          Compress-Archive -Path dist/SOUIE -DestinationPath release/SOUIE-1.0.0-Windows-portable.zip
+      - name: Compile unsigned Windows setup
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          & $iscc packaging/SOUIE.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Temporary Windows installation and removal
+        shell: pwsh
+        run: |
+          $testdir = Join-Path $env:RUNNER_TEMP "souie-install-test"
+          $setup = Resolve-Path release/SOUIE-1.0.0-Windows-Setup.exe
+          $p = Start-Process -FilePath $setup -ArgumentList @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART",('/DIR="' + $testdir + '"')) -Wait -PassThru
+          if ($p.ExitCode -ne 0) { exit $p.ExitCode }
+          $p = Start-Process -FilePath (Join-Path $testdir "SOUIE.exe") -ArgumentList "--self-test" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { exit $p.ExitCode }
+          $p = Start-Process -FilePath (Join-Path $testdir "unins000.exe") -ArgumentList @("/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART") -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or (Test-Path (Join-Path $testdir "SOUIE.exe"))) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SOUIE-Windows-native-unsigned
+          path: |
+            release/SOUIE-1.0.0-Windows-portable.zip
+            release/SOUIE-1.0.0-Windows-Setup.exe
+          if-no-files-found: error
+  linux-portable:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-venv python3-gi python3-gi-cairo gir1.2-webkit2-4.1
+          python3 -m venv --system-site-packages .venv
+          .venv/bin/python -m pip install -r requirements-build.txt
+      - run: .venv/bin/python -m unittest discover -s tests -v
+      - run: .venv/bin/python -m PyInstaller --noconfirm --clean --onedir --name SOUIE --add-data "souie/ui:souie/ui" --collect-all webview desktop_launcher.py
+      - run: |
+          dist/SOUIE/SOUIE --self-test
+          mkdir -p release
+          tar -czf release/SOUIE-1.0.0-Linux-portable.tar.gz -C dist SOUIE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SOUIE-Linux-portable
+          path: release/SOUIE-1.0.0-Linux-portable.tar.gz
+          if-no-files-found: error
+  prepare-release-draft:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [source-and-debian, windows-native, linux-portable]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Verify complete asset list and hash
+        run: |
+          python tools/package_release.py verify-tag "$GITHUB_REF_NAME"
+          for artifact in SOUIE-v1.0.0.zip SOUIE-1.0.0-linux-all.deb SOUIE-1.0.0-Windows-portable.zip SOUIE-1.0.0-Windows-Setup.exe SOUIE-1.0.0-Linux-portable.tar.gz; do test -s "artifacts/$artifact"; done
+          python tools/package_release.py checksums artifacts
+      - name: Create draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" artifacts/* --verify-tag --draft --title "SOUIE $GITHUB_REF_NAME" --notes-file RELEASE-NOTES.md

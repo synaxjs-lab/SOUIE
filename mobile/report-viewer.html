@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>SOUIE Report Viewer</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1019;--panel:#152132;--line:#29394b;--mint:#8cebd1;--text:#edf4fc;--muted:#a5b4c9;--violet:#b4a8ff;font:15px/1.5 system-ui,sans-serif}*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0}main{padding:24px 17px 40px;max-width:850px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:17px;border-bottom:1px solid var(--line);margin-bottom:25px}.brand{font-size:29px;font-weight:800;letter-spacing:-2px;color:var(--mint)}.tag{font-size:12px;color:var(--muted)}h1{font-size:clamp(28px,7vw,42px);line-height:1.06;margin:10px 0 12px;letter-spacing:-.05em;overflow-wrap:anywhere}h2{font-size:18px;margin:21px 0 10px}p{color:var(--muted);font-size:13px}button,input,select{font:inherit}input[type=file]{max-width:100%;font-size:13px;color:var(--text)}input::file-selector-button{border:0;border-radius:8px;background:var(--mint);color:#0b2423;padding:9px 13px;margin-right:8px;font-weight:700}button,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px}button:disabled{opacity:.4}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}.card{border-radius:13px;border:1px solid var(--line);background:var(--panel);padding:16px;margin:12px 0}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{border:1px solid var(--line);border-radius:10px;padding:13px;background:var(--panel)}.metric strong{font-size:34px;line-height:1.1;display:block;letter-spacing:-1.5px;color:var(--mint);font-variant-numeric:tabular-nums;margin:5px 0}.metric:nth-child(2) strong{color:var(--violet)}small{color:var(--muted)}.notice{padding:12px;border:1px solid #d7ad6760;background:#d7ad6710;border-radius:9px;font-size:13px;line-height:1.5}.finding{border:1px solid var(--line);border-radius:9px;background:var(--panel);margin:8px 0;padding:11px 13px}.finding summary{cursor:pointer;font-size:14px;font-weight:650;overflow-wrap:anywhere}.finding p{overflow-wrap:anywhere}.severity{font-size:10px;letter-spacing:.06em;color:#f7ca82;text-transform:uppercase;margin-right:7px}.controls{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.pages{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:14px}.hidden{display:none!important}footer{margin-top:22px;font-size:12px;color:var(--muted)}@media(max-width:390px){main{padding:17px 12px}.metric strong{font-size:27px}}
+</style></head><body><main>
+<header><span class="brand">souie.</span><span class="tag">Offline report viewer</span></header>
+<h1>Open your verification report.</h1><p>Choose a JSON report exported by SOUIE. Nothing is uploaded or executed.</p>
+<div class="card"><label for="pick">Local SOUIE JSON</label><p><input type="file" id="pick" accept=".json,application/json"></p><p id="message" role="status">No report selected.</p><button id="clear">Clear report</button></div>
+<section id="result" class="hidden"><h1 id="project"></h1><p id="meta"></p><div class="notice" id="warning"></div><div class="metrics">
+<div class="metric"><small>Assessed-control score</small><strong id="score"></strong><small>Limited static evidence</small></div>
+<div class="metric"><small>Weighted coverage</small><strong id="coverage"></strong><small>Not a security certificate</small></div>
+<div class="metric"><small>Reported findings</small><strong id="findings-total"></strong></div>
+<div class="metric"><small>Framework review candidates</small><strong id="framework-count"></strong></div>
+</div><h2>Framework evidence</h2><div id="frameworks"></div><div class="controls"><h2>Findings</h2><select aria-label="Filter findings by severity" id="severity"><option value="all">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="informational">Informational</option></select></div><div id="finding-list"></div><div class="pages"><button id="prev">Previous</button><span id="page-label"></span><button id="next">Next</button></div><footer>Review source with SOUIE Desktop. This viewer cannot scan, edit or certify software.</footer></section></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n;};
+const str=(v,n=400)=>typeof v==="string"?v.slice(0,n):"";
+const validPct=v=>Number.isInteger(v)&&v>=0&&v<=100;
+const SEVERITIES=new Set(["critical","high","medium","low","informational"]);
+const MAX_BYTES=5*1024*1024, PAGE_SIZE=25;
+let report=null,page=0,requestId=0;
+function readReport(text){
+  const r=JSON.parse(text);
+  if(!r||typeof r!=="object"||!["1.3-alpha","1.4-alpha","1.5-alpha"].includes(r.schema_version)||typeof r.project!=="string"||!validPct(r.coverage)||!(r.score===null||validPct(r.score))||!Array.isArray(r.findings)||r.findings.length>1000)throw Error("Unsupported or invalid SOUIE report.");
+  const findings=[];
+  for(const f of r.findings){if(!f||typeof f!=="object"||!SEVERITIES.has(f.severity)||typeof f.title!=="string"||typeof f.path!=="string")throw Error("Invalid finding metadata.");
+    findings.push({title:str(f.title,250),severity:f.severity,path:str(f.path,400),line:Number.isInteger(f.line)&&f.line>0?f.line:0,rule_id:str(f.rule_id,30),explanation:str(f.explanation,1200),remediation:str(f.remediation,1200)});
+  }
+  const profiles=Array.isArray(r.frameworks?.profiles)?r.frameworks.profiles.slice(0,8).filter(x=>x&&typeof x.name==="string").map(x=>({name:str(x.name,80),count:Array.isArray(x.observations)?x.observations.slice(0,160).filter(v=>v&&v.status==="review").length:0})): [];
+  return {project:str(r.project,200),version:str(r.engine_version,40),mode:str(r.mode,20),created_at:str(r.created_at,45),score:r.score,coverage:r.coverage,score_scope:str(r.score_scope,40),findings,profiles,frameworks:profiles.reduce((n,x)=>n+x.count,0)};
+}
+function render(){
+  if(!report)return;
+  $("result").classList.remove("hidden");$("project").textContent=report.project;
+  $("meta").textContent=report.version+" · "+report.mode+" · "+report.created_at;
+  $("warning").textContent="Static review only. Findings are review candidates. Unverified controls remain outside the score."+(report.score_scope==="partial_evidence"?" Incomplete static evidence.":"");
+  $("score").textContent=report.score===null?"N/A":String(report.score)+"/100";$("coverage").textContent=report.coverage+"%";
+  $("findings-total").textContent=report.findings.length;$("framework-count").textContent=report.frameworks;
+  const profiles=$("frameworks");profiles.replaceChildren();
+  if(!report.profiles.length)profiles.append(el("p","No framework profiles in this report."));
+  for(const p of report.profiles)profiles.append(el("div",p.name+" · "+p.count+" review candidates","card"));
+  renderFindings();
+}
+function renderFindings(){
+  if(!report)return;
+  const chosen=$("severity").value,rows=report.findings.filter(f=>chosen==="all"||f.severity===chosen);
+  const pages=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));page=Math.min(page,pages-1);
+  const list=$("finding-list");list.replaceChildren();
+  if(!rows.length)list.append(el("p","No findings in this filter; unverified controls may still remain."));
+  for(const f of rows.slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE)){
+    const card=el("details",undefined,"finding"),s=el("summary");s.append(el("span",f.severity,"severity"),el("span",f.title));card.append(s,el("p",f.rule_id+" · "+f.path+(f.line?":"+f.line:"")),el("p",f.explanation),el("p","Review guidance: "+f.remediation));list.append(card);
+  }
+  $("page-label").textContent=rows.length?(page*PAGE_SIZE+1)+"–"+Math.min(rows.length,(page+1)*PAGE_SIZE)+" of "+rows.length:"0 results";
+  $("prev").disabled=page===0;$("next").disabled=page>=pages-1;
+}
+$("pick").onchange=async()=>{
+  const id=++requestId,file=$("pick").files?.[0];
+  report=null;$("result").classList.add("hidden");
+  if(!file)return;
+  if(file.size>MAX_BYTES){$("message").textContent="Choose a JSON report under 5 MiB.";return;}
+  try{const value=readReport(await file.text());if(id!==requestId)return;report=value;page=0;$("severity").value="all";render();$("message").textContent="Loaded locally.";}
+  catch(e){if(id===requestId)$("message").textContent="Could not open this SOUIE JSON report.";}
+};
+$("severity").onchange=()=>{page=0;renderFindings();};$("prev").onclick=()=>{page=Math.max(0,page-1);renderFindings();};$("next").onclick=()=>{page++;renderFindings();};
+$("clear").onclick=()=>{requestId++;report=null;page=0;$("pick").value="";$("result").classList.add("hidden");$("finding-list").replaceChildren();$("frameworks").replaceChildren();for(const key of ["project","meta","warning","score","coverage","findings-total","framework-count","page-label"])$(key).textContent="";$("message").textContent="Report cleared.";};
+</script></body></html>

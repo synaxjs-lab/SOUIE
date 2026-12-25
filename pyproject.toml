@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "souie-local"
+version = "1.0.0"
+description = "Local static software verification and repair"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+license = {text = "MIT"}
+
+[project.optional-dependencies]
+reports = ["Pillow>=10.4,<13"]
+desktop = ["Pillow>=10.4,<13", "pywebview>=5.4,<6"]
+
+[project.scripts]
+souie = "souie.cli:main"
+souie-desktop = "souie.desktop:main"
+
+[tool.setuptools.packages.find]
+include = ["souie*"]
+
+[tool.setuptools.package-data]
+souie = ["ui/*.html", "ui/*.css", "ui/*.js", "ui/*.png"]

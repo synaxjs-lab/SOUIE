@@ -1,0 +1,22 @@
+{
+  "schema_version": "souie-summary-1",
+  "engine_version": "1.0.0",
+  "synthetic_demo": true,
+  "score": 88,
+  "score_scope": "complete_supported_scope",
+  "coverage": 63,
+  "assessed_controls": 24,
+  "total_controls": 32,
+  "files_analyzed": 3,
+  "severity": {
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 1,
+    "informational": 0
+  },
+  "inventory_complete": true,
+  "scan_complete_within_scope": true,
+  "findings_truncated": false,
+  "limitations": "Aggregate static review only, not a security certification. Counts and scores may still reveal characteristics of a project."
+}

@@ -1,0 +1,8 @@
+{
+  // Synthetic local fixture; never deployed.
+  "name": "souie-fixture",
+  "main": "not-a-real-entry.ts",
+  "vars": {
+    "API_TOKEN": "synthetic-fixture-marker-only-702",
+  },
+}

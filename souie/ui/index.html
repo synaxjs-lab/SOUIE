@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="souie-session" content="__SOUIE_SESSION_TOKEN__">
+  <title>SOUIE Desktop</title>
+  <link rel="icon" type="image/png" href="souie-brand.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="wordmark"><span class="brand-symbol" aria-hidden="true"></span><span>souie<span class="dot">.</span></span></div>
+    <div class="side-caption">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav active" data-page="overview"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg></span> Workspace</button>
+      <button class="nav" data-page="analytics"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-5 3 2 5-7M17 5h3v3"/></svg></span> Analytics</button>
+      <div class="nav-section">INVESTIGATE</div>
+      <button class="nav" data-page="frameworks" disabled><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5ZM3 8l9 5 9-5M12 13v8"/></svg></span> Frameworks <span class="nav-count" id="framework-nav-count"></span></button>
+      <button class="nav" data-page="findings" disabled><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h12M8 12h12M8 19h12"/><circle cx="4" cy="5" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="19" r=".8"/></svg></span> Findings <span id="nav-count" class="nav-count"></span></button>
+      <button class="nav" data-page="controls" disabled><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l4 4v12H4V4zM16 4v5h4M8 12h8M8 16h8"/></svg></span> Controls</button>
+      <button class="nav" data-page="dependencies" disabled><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v8l9 5 9-5V8M12 13v8"/></svg></span> Dependencies</button>
+      <button class="nav" data-page="repair" disabled><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 4 5 5-11 11H4v-5L15 4ZM12 7l5 5"/></svg></span> Repair studio</button>
+      <button class="nav" data-page="reports" disabled><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></span> Reports</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="local-status"><i></i> Local analysis<span>Source stays on your device.</span></div>
+      <button class="nav" id="theme-toggle"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10Z"/></svg></span> Switch appearance</button>
+      <button class="nav motion-toggle" id="motion-toggle" aria-pressed="true"><span class="motion-glyph" aria-hidden="true">✧</span> <span id="motion-label">Motion enabled</span></button>
+      <button class="nav" id="privacy-open" disabled><span class="nav-icon" aria-hidden="true">◇</span> Clear workspace</button>
+      <div class="version">SOUIE Desktop <span>v1.0.0</span></div>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div id="crumb">Workspace / New analysis</div><div class="top-actions"><span class="status-pill" id="connection-pill"><i></i><span id="connection">Connecting to engine</span></span><button id="new-project" class="btn small secondary hidden">New analysis</button></div></header>
+    <main>
+      <section id="privacy-confirm" class="panel hidden privacy-confirm" role="region" aria-label="Clear private workspace">
+        <div><h2>Clear private workspace?</h2><p>Discards the current report, unsaved repair draft, selected path, advisory snapshot and in-memory cache. Saved reports, local history and repair backups stay on disk.</p></div>
+        <div class="path-row"><button class="btn secondary" id="privacy-cancel">Cancel</button><button class="btn primary" id="privacy-clear">Clear and reload</button></div>
+      </section>
+      <section id="page-overview" class="page">
+        <div id="welcome">
+          <div class="welcome-hero" data-motion-card>
+            <div class="hero-copy">
+              <h1>Verify your<br><span>software.</span></h1>
+              <p>Inspect source, understand security findings, and review changes on your own device.</p>
+              <div class="hero-actions"><button id="demo" class="btn secondary demo-btn" disabled><span class="play-icon">▷</span> Explore sample analysis <span class="arrow">↗</span></button><button class="text-button" data-jump="analytics">View local history <span class="arrow">→</span></button></div>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div class="orbital orbital-one"></div><div class="orbital orbital-two"></div><div class="visual-grid"></div><div class="hero-plate"><div class="visual-mark brand-hero-mark" aria-hidden="true"></div><span class="plate-dash"></span><span class="plate-dash short"></span></div><div class="orbit-chip orbit-chip-a"><i></i> STATIC REVIEW</div><div class="orbit-chip orbit-chip-b"><i></i> LOCAL ONLY</div></div>
+          </div>
+          <div id="connection-notice" class="connection-notice hidden" role="status">
+            <div><strong>Engine connection unavailable</strong><p>Restart the updated desktop or use the local browser fallback in the README.</p></div>
+            <button id="retry-connection" class="btn secondary">Retry connection</button>
+          </div>
+          <div class="workspace-grid">
+            <section class="import-panel" data-motion-card>
+              <div class="card-heading"><div><h2>Project source</h2><p>Select an existing project to begin.</p></div><span class="chip" id="selection-state">Not selected</span></div>
+              <div class="project-label"><div class="folder-symbol"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 34V12c0-2 1-3 3-3h13l5 5h12c2 0 3 1 3 3v17c0 2-1 3-3 3H9c-2 0-3-1-3-3Z" stroke="currentColor" stroke-width="2.2"/><path d="M18 24l4 4 8-8" stroke="currentColor" stroke-width="2.2"/></svg></div><div><h3 id="project-title">No project imported</h3><p id="project-desc">Select a folder, ZIP archive, or paste its full path.</p></div></div>
+              <div class="import-actions"><button id="folder" class="source-button" disabled><span class="source-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span><strong>Browse folder</strong><small>Local repository</small></span><span class="source-arrow">↗</span></button>
+                <button id="zip" class="source-button" disabled><span class="source-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l4 4v12H4V4zM16 4v5h4M8 12h8M8 16h8"/></svg></span><span><strong>Open ZIP</strong><small>Without extraction</small></span><span class="source-arrow">↗</span></button></div>
+              <div class="manual-field"><label for="manual-path">Or use a full local path</label><div class="path-row"><input id="manual-path" type="text" spellcheck="false" placeholder="Paste your folder or ZIP path" autocomplete="off" disabled><button id="use-path" class="btn secondary" disabled>Use path</button></div><p id="path-help" class="field-help">Copy the project location from File Explorer.</p></div>
+              <details class="advisory-config"><summary>Optional advisory snapshot <span>Offline JSON</span></summary><label for="advisory-path">Full path to OSV JSON</label><div class="path-row"><input id="advisory-path" placeholder="Path to local advisory JSON" autocomplete="off" disabled><button id="advisory-load" class="btn secondary" disabled>Load</button><button id="advisory-clear" class="btn small secondary" disabled>Clear</button></div><p id="advisory-status" class="field-help">No snapshot loaded. Exact listed versions only; no internet requests.</p></details>
+              <div class="history-choice"><label class="approval"><input type="checkbox" id="keep-history"> Save scan summaries locally during this session</label><p class="field-help">Optional: retains metadata and hashed finding locations, never source or diffs.</p></div>
+              <div class="cache-choice"><label class="approval"><input type="checkbox" id="keep-cache" checked> Reuse unchanged syntax checks in memory</label><button id="clear-cache" class="text-button" disabled>Clear cache</button><p class="field-help">Every file is read and content-hashed again. No source is cached to disk.</p></div><div class="scan-config"><div class="config-main"><label for="mode">Analysis mode</label><select id="mode"><option value="quick">Quick · up to 350 candidate files</option><option value="standard" selected>Standard · up to 1,500 candidate files</option><option value="deep">Deep · up to 3,500 candidate files</option></select></div><button id="start" class="btn primary" disabled>Run verification <span>→</span></button></div>
+            </section>
+            <aside class="engine-panel" data-motion-card>
+              <div class="card-heading"><div><h2>Verification engine</h2><p>Local runtime &amp; review scope</p></div><div class="engine-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="10" y="10" width="4" height="4" rx=".5"/></svg></div></div>
+              <div class="engine-state" id="engine-state"><i></i><div><strong id="engine-state-text">Establishing connection</strong><small id="engine-state-detail">Waiting for local session</small></div></div>
+              <div class="catalogue"><div class="catalogue-title"><span>Rule catalogue</span><span class="mono" id="catalogue-total">—</span></div><div class="catalogue-track" aria-hidden="true"><span id="catalogue-fill"></span></div><div class="legend"><span><i class="legend-live"></i><b id="implemented-count">—</b> Implemented rules</span><span><i></i><b id="gap-count">—</b> Explicit gaps</span></div><p>Catalogue composition; scan coverage is calculated after analysis.</p></div>
+              <div class="engine-details"><div><span>Transport</span><strong id="transport-label">Local</strong></div><div><span>Execution</span><strong>Scan read-only</strong></div><div><span>Network upload</span><strong>None</strong></div></div>
+            </aside>
+          </div>
+          <section class="workflow-panel"><div><h2>Analysis workflow</h2><p>Move from source to an evidence-backed report.</p></div><div class="workflow-steps"><div class="workflow-step" id="workflow-import"><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><strong>Project</strong><small id="workflow-project">Awaiting selection</small></div></div><span class="step-line"></span><div class="workflow-step"><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="10" y="10" width="4" height="4" rx=".5"/></svg></span><div><strong>Verify</strong><small>Static rules</small></div></div><span class="step-line"></span><div class="workflow-step"><span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></span><div><strong>Report</strong><small>PNG · PDF · HTML · JSON</small></div></div></div></section>
+        </div>
+        <div id="running" class="hidden progress-screen">
+          <div class="eyebrow">LOCAL VERIFICATION</div><h1>Inspecting your project<span>.</span></h1>
+          <p id="progress-text" aria-live="polite">Building the file inventory…</p><div class="progress-track"><div id="progress-fill"></div></div><div class="progress-meta"><span id="progress-files"></span><button id="cancel" class="btn secondary">Cancel analysis</button></div>
+        </div>
+        <div id="result" class="hidden">
+          <div class="page-header"><div><div class="eyebrow" id="result-label">STATIC VERIFICATION REPORT</div><h1 id="result-project">Project</h1><p id="result-meta"></p></div><div class="result-actions"><button class="btn secondary" data-jump="analytics">Analytics <span>→</span></button><button class="btn primary" data-jump="reports">Export report <span>↗</span></button></div></div>
+          <div id="result-alert" class="notice"></div>
+          <section class="panel framework-overview" data-motion-card><div><h2>Framework evidence</h2><div id="framework-chips" class="framework-chips"></div><p id="framework-overview-note" class="field-help">Profiles are based on inspected declarations, not runtime verification.</p></div><button class="btn secondary" data-jump="frameworks">Review frameworks →</button></section>
+          <details id="scan-diagnostics" class="diagnostic-panel panel hidden"><summary><strong>Scan diagnostics</strong><span id="diag-summary"></span></summary><p id="diag-copy" class="field-help"></p><div class="table-wrap"><table><thead><tr><th>File / location</th><th>Reason</th><th>Affected checks</th></tr></thead><tbody id="diag-body"></tbody></table></div></details>
+          <div class="metric-grid">
+            <div class="score-panel" data-motion-card><div class="metric-caption" id="score-label">Assessed-control score</div><div class="score-content"><div class="score-ring" id="score-ring"><div><strong id="score-number">—</strong><span>/ 100</span></div></div><div class="score-info"><h3 id="score-caption"></h3><p>Only the static controls assessed in this scan.</p></div></div></div>
+            <div class="coverage-panel" data-motion-card><div class="metric-caption" id="coverage-title">Weighted verification coverage</div><strong id="coverage-number">—</strong><div class="bar"><i id="coverage-bar"></i></div><p id="coverage-label"></p></div>
+          </div>
+          <div id="severity-grid" class="severity-grid"></div><section class="panel run-performance" data-motion-card><div class="panel-heading"><h2>Scan performance</h2><span>Local engine timing</span></div><div class="runtime-grid"><div><span>Inventory</span><strong id="runtime-inventory">—</strong></div><div><span>Analysis</span><strong id="runtime-analysis">—</strong></div><div><span>Reused syntax results</span><strong id="runtime-reuse">—</strong></div><div><span>Syntax cache misses</span><strong id="runtime-misses">—</strong></div></div><p id="runtime-note" class="field-help">File contents are always read. Cached syntax evidence never includes source text.</p></section>
+          <div class="performance-strip"><div><span>Files inspected</span><strong id="perf-files">—</strong></div><div><span>Scan duration</span><strong id="perf-duration">—</strong></div><div title="Peak memory of this Python process since it started, not just the scan"><span>Peak process memory</span><strong id="perf-memory">—</strong></div><div><span>Review annotations</span><strong id="perf-reviewed">—</strong></div></div>
+          <div class="analysis-grid"><section class="panel"><div class="panel-heading"><h2>Control categories</h2><span>Score / coverage</span></div><div id="categories"></div></section><section class="panel"><div class="panel-heading"><h2>Priority findings</h2><button class="text-button" data-jump="findings">View all ↗</button></div><div id="priority"></div><section class="panel-inset"><h3>Analysis scope</h3><p id="scope"></p></section></section></div>
+        </div>
+      </section>
+      <section id="page-analytics" class="page hidden">
+        <div class="page-header"><div><h1>Analytics<span>.</span></h1><p>Compare completed scans and understand the evidence over time.</p></div><button class="btn primary" id="history-save" disabled>Save current snapshot <span>↗</span></button></div>
+        <div id="history-warning" class="notice hidden" role="status"></div>
+        <div class="analytics-toolbar"><div class="project-select"><label for="analytics-project">Project</label><select id="analytics-project" aria-label="Analytics project"></select></div><p id="analytics-context" class="field-help">Select a project or run a new scan.</p></div>
+        <div class="analytics-metrics">
+          <section class="analytic-kpi" data-motion-card><span>Static review score</span><strong id="analytic-score">—</strong><small id="analytic-scope">No scan</small></section>
+          <section class="analytic-kpi" data-motion-card><span>Weighted coverage</span><strong id="analytic-coverage">—</strong><small id="analytic-coverage-detail">No scan</small></section>
+          <section class="analytic-kpi" data-motion-card><span>Finding locations</span><strong id="analytic-findings">—</strong><small id="analytic-reviewed">No scan</small></section>
+          <section class="analytic-kpi" data-motion-card><span>Scan duration</span><strong id="analytic-duration">—</strong><small id="analytic-memory">Peak process memory —</small></section>
+        </div>
+        <div class="analytics-grid">
+          <section class="panel trend-panel"><div class="panel-heading"><h2>Evidence over time</h2><span>Latest 12 scans</span></div><div class="chart-legend"><span><i class="series-score"></i> Score / 100</span><span><i class="series-coverage"></i> Weighted coverage</span></div>
+            <div class="trend-frame"><div class="chart-axis" aria-hidden="true"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><div id="trend-chart" class="trend-chart" role="group" aria-label="Score and coverage across scans"></div></div>
+            <div id="trend-detail" class="trend-detail" aria-live="polite">Select a bar to inspect its scan.</div><p class="field-help">Different rule versions, modes, and inspected scope may not be comparable. Missing scores are not plotted as zero.</p>
+          </section>
+          <section class="panel comparison-panel"><div class="panel-heading"><h2>Compare with baseline</h2></div><label for="baseline-select">Saved scan</label><select id="baseline-select" aria-label="Baseline scan" disabled></select><p id="comparison-note" class="field-help">Save a real scan, then rescan the same project.</p><div class="delta-grid"><div><span>Newly reported</span><strong id="delta-new">—</strong></div><div><span>Not seen again</span><strong id="delta-removed">—</strong></div><div><span>Same locations</span><strong id="delta-same">—</strong></div><div><span>Score change</span><strong id="delta-score">—</strong></div></div><p class="field-help">Location changes are not proof that vulnerabilities were repaired.</p></section>
+        </div>
+        <div class="analytics-grid lower-analytics">
+          <section class="panel"><div class="panel-heading"><h2>Finding hotspots</h2><span>Current scan</span></div><div id="hotspot-list"></div><p class="field-help">Select a file to open its findings.</p></section>
+          <section class="panel"><div class="panel-heading"><h2>Review queue</h2><span>Current scan</span></div><div id="review-breakdown"></div><p class="field-help">Reviewer annotations never alter the security score or severity.</p></section>
+        </div>
+        <section class="panel history-panel"><div class="panel-heading"><h2>Saved scans</h2><button id="history-clear" class="btn small secondary" disabled>Clear history</button></div><p class="field-help">Opt-in summaries stay on this device. At most 60 scans are retained; older records are removed. No source, raw credential values, or review notes are saved here. Notes remain in the current report or explicit exports.</p>
+          <div class="table-wrap"><table><thead><tr><th>Scan</th><th>Score</th><th>Coverage</th><th>Findings</th><th>Mode</th><th>Action</th></tr></thead><tbody id="scan-history-body"></tbody></table></div>
+          <div id="history-confirm" class="restore-panel hidden"><p id="history-confirm-note"></p><div class="path-row"><button id="history-cancel" class="btn secondary">Cancel</button><button id="history-remove-confirm" class="btn primary">Confirm removal</button></div></div>
+        </section>
+      </section>
+      <section id="page-frameworks" class="page hidden">
+        <div class="page-header"><div><h1>Framework review<span>.</span></h1><p>Review configuration evidence in the frameworks recognized in your local source.</p></div><button class="btn secondary" data-jump="overview">← Workspace</button></div>
+        <div class="notice" id="framework-notice">Framework observations are advisory and do not contribute to the static score.</div>
+        <div class="framework-metrics"><section class="analytic-kpi" data-motion-card><span>Recognized frameworks</span><strong id="fw-profile-count">0</strong><small>Declaration evidence</small></section><section class="analytic-kpi" data-motion-card><span>Configuration review</span><strong id="fw-review-count">0</strong><small>Review candidates, not confirmed issues</small></section><section class="analytic-kpi" data-motion-card><span>Observed preferences</span><strong id="fw-observed-count">0</strong><small>Literal configuration, not a pass</small></section><section class="analytic-kpi" data-motion-card><span>Manual review topics</span><strong id="fw-manual-count">0</strong><small>Not evaluated automatically</small></section></div>
+        <div id="framework-list"></div>
+      </section>
+      <section id="page-findings" class="page hidden"><div class="page-header"><div><div class="eyebrow">REVIEW QUEUE</div><h1>Findings<span>.</span></h1><p>Potential issues, ordered by review priority.</p></div></div><div class="filter-row"><label for="severity-filter">Severity</label><select id="severity-filter"><option value="all">All severities</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option><option value="informational">Informational</option></select><label for="review-filter">Review</label><select id="review-filter"><option value="all">All statuses</option><option value="unreviewed">Unreviewed</option><option value="needs_fix">Needs fix</option><option value="reviewed">Reviewed</option><option value="likely_false_positive">Likely false positive</option></select><input type="search" id="find-search" placeholder="Search findings…" aria-label="Search findings"><span id="finding-total"></span></div><div id="finding-list"></div><div class="pagination" id="finding-pagination"><button class="btn small secondary" id="finding-prev">← Previous</button><span id="finding-page-label"></span><button class="btn small secondary" id="finding-next">Next →</button></div></section>
+      <section id="page-dependencies" class="page hidden">
+        <div class="page-header"><div><div class="eyebrow">SUPPLY CHAIN REVIEW</div><h1>Dependencies<span>.</span></h1><p>Exact declared versions and optional offline advisory matches.</p></div><button class="btn secondary" data-jump="overview">← Workspace</button></div>
+        <div class="dep-metrics"><section class="panel"><span>Exact package versions</span><strong id="dep-count">—</strong></section><section class="panel"><span>Unresolved entries</span><strong id="dep-unresolved">—</strong></section><section class="panel"><span>Advisory matches</span><strong id="dep-matches">—</strong></section></div>
+        <section class="panel dep-panel"><div class="panel-heading"><h2>Advisory evidence</h2><span id="dep-source">Not checked</span></div><p id="dep-snapshot" class="mono"></p><div id="dep-match-list"></div><p class="field-help" id="dep-limits"></p></section>
+        <section class="panel dep-panel"><div class="panel-heading"><h2>Dependency inventory</h2><span id="dep-inventory-status"></span></div><input id="dep-search" type="search" placeholder="Search package, version, ecosystem…" aria-label="Search dependency inventory"><div class="table-wrap"><table><thead><tr><th>Package</th><th>Version</th><th>Ecosystem</th><th>Source</th></tr></thead><tbody id="dep-body"></tbody></table></div><p id="dep-results" class="field-help"></p></section>
+      </section>
+      <section id="page-repair" class="page hidden">
+        <div class="page-header"><div><div class="eyebrow">CONTROLLED REMEDIATION</div><h1>Repair studio<span>.</span></h1><p>Review the finding, edit its source, approve the diff, and reverify.</p></div><button class="btn secondary" data-jump="findings">← Findings</button></div>
+        <div id="repair-availability" class="notice">Only findings from a real, local folder can be edited. ZIPs and the built-in demo remain read-only.</div>
+        <section class="panel repair-plan"><div class="panel-heading"><h2>File-based repair queue</h2><span id="repair-plan-count">—</span></div><div id="repair-plan-files"></div><p class="field-help">Open a file to review its mapped findings. Combined suggestions are drafts, not automatic changes.</p></section>
+        <div class="repair-picker panel"><label for="repair-queue">Select an editable finding</label><div class="path-row"><select id="repair-queue" aria-label="Editable finding" disabled><option value="">No finding selected</option></select><button class="btn secondary" id="repair-open" disabled>Open source ↗</button></div></div>
+        <div id="repair-empty" class="repair-empty"><div class="folder-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m9 7-5 5 5 5m6-10 5 5-5 5M14 4l-4 16"/></svg></div><div><h2>Choose a finding to begin</h2><p>Review the evidence and open the affected file without leaving SOUIE.</p></div></div>
+        <div id="repair-editor-area" class="hidden">
+          <div class="repair-grid">
+            <aside class="repair-context panel">
+              <div class="panel-heading"><h2>Finding details</h2><span id="repair-severity" class="badge"></span></div>
+              <h3 id="repair-title"></h3><p id="repair-location" class="mono repair-location"></p>
+              <h4>Why review this</h4><p id="repair-explanation"></p>
+              <h4>Recommended remediation</h4><p id="repair-guidance"></p>
+              <div class="suggestion-card"><h4>Reviewable repair suggestion</h4><p id="suggestion-note">No automatic suggestion.</p><button id="use-suggestion" class="btn secondary" disabled>Use suggested edit</button><button id="use-pack" class="btn small secondary" disabled>Compose file suggestions</button><div id="pack-note" class="field-help"></div></div>
+              <p class="privacy-note">Source and diffs may show confidential values. They stay local and are not added to analysis reports.</p>
+            </aside>
+            <section class="editor-card panel">
+              <div class="editor-head"><div><h2>Source editor</h2><p id="editor-path" class="mono"></p></div><span id="editor-state" class="chip">Unchanged</span></div>
+              <div class="editor-tools"><button id="repair-jump" class="btn small secondary">Jump to finding</button><button id="repair-discard" class="btn small secondary">Discard draft</button><span id="editor-line-info" class="mono"></span></div>
+              <div class="code-shell"><pre id="editor-gutter" aria-hidden="true">1</pre><textarea id="repair-source" aria-label="Local source code editor" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off"></textarea></div>
+              <div class="editor-footer"><span>UTF-8 · local source · not executed</span><button id="repair-preview" class="btn primary" disabled>Preview changes →</button></div>
+            </section>
+          </div>
+          <section id="repair-diff-section" class="panel hidden">
+            <div class="panel-heading"><h2>Review changes</h2><span id="repair-diff-stats" class="mono"></span></div>
+            <p id="repair-validation" class="validation-message"></p>
+            <div id="repair-checks" class="repair-checks hidden"><h3>Draft verification · before saving</h3><p id="repair-check-result"></p><p id="repair-check-new"></p><div id="repair-all-changes"></div></div>
+            <div id="repair-diff" class="diff-view" role="region" aria-label="Complete proposed source diff" tabindex="0"></div>
+            <div class="approval-row"><label class="approval"><input type="checkbox" id="repair-approve"> I reviewed this exact diff and approve modifying the local file.</label><button class="btn primary" id="repair-apply" disabled>Save, back up &amp; reverify →</button></div>
+            <p class="field-help">The original is backed up outside your project before saving. Static re-verification does not replace runtime tests.</p>
+          </section>
+        </div>
+        <section class="panel repair-history"><div class="panel-heading"><h2>Repair history</h2><span>Persistent local backups</span></div><p>Committed v0.9 and later backups are discovered after restart when you scan the same local project. Restoration requires an unchanged saved file and your approval.</p><p id="repair-history-warning" class="field-help"></p><div id="repair-history-list"></div>
+          <div id="restore-panel" class="restore-panel hidden"><p id="restore-message"></p><div id="restore-diff" class="diff-view" role="region" aria-label="Backup restoration diff" tabindex="0"></div><div class="path-row"><button id="restore-cancel" class="btn secondary">Cancel</button><button id="restore-confirm" class="btn primary">Restore original &amp; reverify</button></div></div>
+        </section>
+      </section>
+      <section id="page-controls" class="page hidden"><div class="page-header"><div><div class="eyebrow">EVIDENCE COVERAGE</div><h1>Controls<span>.</span></h1><p>What was inspected, flagged or left unverified.</p></div></div><div class="notice">No match means only that the implemented pattern did not appear in the scanned scope. It is not an ASVS compliance result.</div><div class="table-wrap"><table><thead><tr><th>Control</th><th>Scope</th><th>Status</th><th>Flags</th></tr></thead><tbody id="control-body"></tbody></table></div><div class="panel methodology"><h2>Scoring methodology</h2><p>Weighted completed no-match scope divided by completed scope plus the full weight of observed flagged rules. Unchecked scope lowers coverage and earns no credit. At least three controls must have completed checks. Partial scans credit only completed scope and retain every flagged rule's full penalty. Unknown inventory or truncated findings suppress scores. Dependency advisory matches are evaluated separately.</p><h3>Limitations</h3><ul id="limitations"></ul></div></section>
+      <section id="page-reports" class="page hidden"><div class="page-header"><div><div class="eyebrow">LOCAL EXPORT</div><h1>Take your evidence<span>.</span></h1><p>Export the current report. Nothing is uploaded.</p></div></div><div class="panel share-panel"><div><h2>Share only aggregate evidence</h2><p>JSON with score, scope, coverage and counts only. No project label, filenames, rule details, dependency names, notes, timestamps or identifiers. Counts can still reveal information about a project.</p></div><button class="btn primary export" data-format="summary">Save aggregate JSON</button></div><div class="export-grid"><div class="export-card" data-motion-card><div class="format">PNG</div><h2>Visual report</h2><p>A shareable security infographic. Shows score, coverage, categories and priority findings.</p><button class="btn primary export" data-format="png">Save PNG ↗</button></div><div class="export-card" data-motion-card><div class="format">PDF</div><h2>Visual summary PDF</h2><p>Printable single-page overview of the assessed evidence. Full findings remain in HTML and JSON.</p><button class="btn secondary export" data-format="pdf">Save PDF ↗</button></div><div class="export-card" data-motion-card><div class="format">HTML</div><h2>Full report</h2><p>All findings, controls and limitations in a standalone document. Printable in your browser.</p><button class="btn secondary export" data-format="html">Save HTML ↗</button></div><div class="export-card" data-motion-card><div class="format">JSON</div><h2>Structured evidence</h2><p>Versioned machine-readable report for workflows and future integrations.</p><button class="btn secondary export" data-format="json">Save JSON ↗</button></div></div><div class="manual-export panel"><h2>Save to a specific path</h2><p>Use this option if the native save dialog does not open.</p><div class="path-row"><select id="manual-format" aria-label="Report format"><option value="png">PNG</option><option value="html">HTML</option><option value="pdf">PDF</option><option value="json">JSON</option><option value="summary">Aggregate JSON</option></select><input id="manual-export-path" type="text" placeholder="Full path to new report file" aria-label="Full report save path"><button class="btn secondary" id="save-path">Save file</button></div></div><div class="notice">Reports omit source values and code excerpts. Full HTML and JSON include your review annotations. Check filenames, dependency names and your own notes before sharing.</div></section>
+    </main>
+    <footer><span>SOUIE · Offline static verification</span><span>Static evidence — not a security certification</span></footer>
+  </div>
+  <div id="toast" role="status" class="toast hidden"></div>
+</body>
+</html>

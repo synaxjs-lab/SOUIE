@@ -1,0 +1,9 @@
+[
+  {
+    "id": "SOUIE-FIXTURE-1",
+    "summary": "Invented advisory for a fictional package; test data only",
+    "affected": [
+      {"package": {"ecosystem": "PyPI", "name": "souie-fictional-package"}, "versions": ["1.2.3"]}
+    ]
+  }
+]

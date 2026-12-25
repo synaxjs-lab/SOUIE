@@ -1,0 +1,139 @@
+test_annotations_and_exports (test_analytics_v05.AnalyticsTests.test_annotations_and_exports) ... ok
+test_baseline_and_stale_annotation (test_analytics_v05.AnalyticsTests.test_baseline_and_stale_annotation) ... ok
+test_bounded_store_and_project_conflict (test_analytics_v05.AnalyticsTests.test_bounded_store_and_project_conflict) ... ok
+test_opt_in_and_persistent_summary (test_analytics_v05.AnalyticsTests.test_opt_in_and_persistent_summary) ... ok
+test_scope_mismatch_and_demo (test_analytics_v05.AnalyticsTests.test_scope_mismatch_and_demo) ... ok
+test_demo_backend (test_desktop.BridgeTests.test_demo_backend) ... ok
+test_cancel (test_engine.EngineTests.test_cancel) ... ok
+test_credentials_redacted_in_all_text_exports (test_engine.EngineTests.test_credentials_redacted_in_all_text_exports) ... ok
+test_demo_actual (test_engine.EngineTests.test_demo_actual) ... ok
+test_discovery_gap_stays_unverified (test_engine.EngineTests.test_discovery_gap_stays_unverified) ... ok
+test_empty_project_no_score (test_engine.EngineTests.test_empty_project_no_score) ... ok
+test_env_unquoted_redacted (test_engine.EngineTests.test_env_unquoted_redacted) ... ok
+test_exports (test_engine.EngineTests.test_exports) ... ok
+test_file_limit_incomplete (test_engine.EngineTests.test_file_limit_incomplete) ... ok
+test_js_comments_ignored (test_engine.EngineTests.test_js_comments_ignored) ... ok
+test_lockfile_ancestor (test_engine.EngineTests.test_lockfile_ancestor) ... ok
+test_missing_lockfile (test_engine.EngineTests.test_missing_lockfile) ... ok
+test_placeholder_not_flagged (test_engine.EngineTests.test_placeholder_not_flagged) ... ok
+test_python_bound_parameter_example (test_engine.EngineTests.test_python_bound_parameter_example) ... ok
+test_python_constructed_query_marked_review (test_engine.EngineTests.test_python_constructed_query_marked_review) ... ok
+test_python_parse_error_not_pass (test_engine.EngineTests.test_python_parse_error_not_pass) ... ok
+test_report_html_escape (test_engine.EngineTests.test_report_html_escape) ... ok
+test_scan_limit_incomplete (test_engine.EngineTests.test_scan_limit_incomplete) ... ok
+test_skip_generated_and_symbolic_links (test_engine.EngineTests.test_skip_generated_and_symbolic_links) ... ok
+test_source_never_executed (test_engine.EngineTests.test_source_never_executed) ... ok
+test_zip_rejects_duplicate (test_engine.EngineTests.test_zip_rejects_duplicate) ... ok
+test_zip_rejects_symlink (test_engine.EngineTests.test_zip_rejects_symlink) ... ok
+test_zip_rejects_unsafe_paths (test_engine.EngineTests.test_zip_rejects_unsafe_paths) ... ok
+test_zip_without_extraction (test_engine.EngineTests.test_zip_without_extraction) ... ok
+test_all_five_profiles_and_report_redaction (test_frameworks_v06.FrameworkTests.test_all_five_profiles_and_report_redaction) ... ok
+test_dynamic_and_nested_assignments_not_claimed (test_frameworks_v06.FrameworkTests.test_dynamic_and_nested_assignments_not_claimed) ... ok
+test_flask_updates_and_literal_status (test_frameworks_v06.FrameworkTests.test_flask_updates_and_literal_status) ... ok
+test_malformed_jsonc_is_incomplete (test_frameworks_v06.FrameworkTests.test_malformed_jsonc_is_incomplete) ... ok
+test_non_sql_execute_not_mislabeled (test_frameworks_v06.FrameworkTests.test_non_sql_execute_not_mislabeled) ... ok
+test_observations_do_not_change_score (test_frameworks_v06.FrameworkTests.test_observations_do_not_change_score) ... ok
+test_ordinary_settings_not_labeled_as_framework (test_frameworks_v06.FrameworkTests.test_ordinary_settings_not_labeled_as_framework) ... ok
+test_precise_dotenv_once (test_frameworks_v06.FrameworkTests.test_precise_dotenv_once) ... ok
+test_react_prefix_requires_matching_tooling (test_frameworks_v06.FrameworkTests.test_react_prefix_requires_matching_tooling) ... ok
+test_scoped_next_env_and_no_unrelated_sibling_claim (test_frameworks_v06.FrameworkTests.test_scoped_next_env_and_no_unrelated_sibling_claim) ... ok
+test_skipped_framework_file_does_not_imply_absence (test_frameworks_v06.FrameworkTests.test_skipped_framework_file_does_not_imply_absence) ... ok
+test_toml_and_zip (test_frameworks_v06.FrameworkTests.test_toml_and_zip) ... ok
+test_wranger_jsonc_comments_and_url_string (test_frameworks_v06.FrameworkTests.test_wranger_jsonc_comments_and_url_string) ... ok
+test_aggregate_preserves_unknown_score (test_public_release_v10.PublicReleaseTests.test_aggregate_preserves_unknown_score) ... ok
+test_cancel_before_commit_withholds_result (test_public_release_v10.PublicReleaseTests.test_cancel_before_commit_withholds_result) ... ok
+test_filesystem_root_refused (test_public_release_v10.PublicReleaseTests.test_filesystem_root_refused) ... ok
+test_no_clobber_export (test_public_release_v10.PublicReleaseTests.test_no_clobber_export) ... ok
+test_no_reset_during_scan (test_public_release_v10.PublicReleaseTests.test_no_reset_during_scan) ... ok
+test_packaged_self_test (test_public_release_v10.PublicReleaseTests.test_packaged_self_test) ... ok
+test_private_reset_preserves_disk_data (test_public_release_v10.PublicReleaseTests.test_private_reset_preserves_disk_data) ... ok
+test_require_complete_cli (test_public_release_v10.PublicReleaseTests.test_require_complete_cli) ... Report written: report.json
+ok
+test_summary_ignores_private_fields (test_public_release_v10.PublicReleaseTests.test_summary_ignores_private_fields) ... ok
+test_workspace_reset_drops_backend_report_and_mappings (test_public_release_v10.PublicReleaseTests.test_workspace_reset_drops_backend_report_and_mappings) ... ok
+test_cache_data_only_and_limited (test_release_v09.ReleaseTests.test_cache_data_only_and_limited) ... ok
+test_cache_matches_fresh_and_revalidates_bytes (test_release_v09.ReleaseTests.test_cache_matches_fresh_and_revalidates_bytes) ... ok
+test_desktop_restore_requires_real_folder_result (test_release_v09.ReleaseTests.test_desktop_restore_requires_real_folder_result) ... ok
+test_fresh_manifest_and_editor_mapping_on_hit (test_release_v09.ReleaseTests.test_fresh_manifest_and_editor_mapping_on_hit) ... ok
+test_install_uninstall_preserves_user_data (test_release_v09.ReleaseTests.test_install_uninstall_preserves_user_data) ... ok
+test_pack_and_persistent_restore (test_release_v09.ReleaseTests.test_pack_and_persistent_restore) ... ok
+test_partial_not_cached_and_deep_mode (test_release_v09.ReleaseTests.test_partial_not_cached_and_deep_mode) ... ok
+test_persistent_backup_project_boundary (test_release_v09.ReleaseTests.test_persistent_backup_project_boundary) ... ok
+test_persistent_restore_conflict_and_commit_marker (test_release_v09.ReleaseTests.test_persistent_restore_conflict_and_commit_marker) ... ok
+test_priority_manifest_under_file_limit (test_release_v09.ReleaseTests.test_priority_manifest_under_file_limit) ... ok
+test_ambiguous_same_line_no_suggestion (test_repair.RepairTests.test_ambiguous_same_line_no_suggestion) ... ok
+test_backup_storage_failure_preserves_original (test_repair.RepairTests.test_backup_storage_failure_preserves_original) ... ok
+test_damaged_backup_refused (test_repair.RepairTests.test_damaged_backup_refused) ... ok
+test_editor_draft_size_limit (test_repair.RepairTests.test_editor_draft_size_limit) ... ok
+test_exact_preview_save_reverify_restore_preserve_encoding (test_repair.RepairTests.test_exact_preview_save_reverify_restore_preserve_encoding) ... ok
+test_invalid_syntax_blocks_preview_and_invalidates_old (test_repair.RepairTests.test_invalid_syntax_blocks_preview_and_invalidates_old) ... ok
+test_manual_js_edit (test_repair.RepairTests.test_manual_js_edit) ... ok
+test_mixed_line_endings_rejected (test_repair.RepairTests.test_mixed_line_endings_rejected) ... ok
+test_nested_backup_rejected (test_repair.RepairTests.test_nested_backup_rejected) ... ok
+test_nonmapped_and_zip_or_demo_rejected (test_repair.RepairTests.test_nonmapped_and_zip_or_demo_rejected) ... ok
+test_old_preview_rejected (test_repair.RepairTests.test_old_preview_rejected) ... ok
+test_outside_path_rejected_even_if_mapped (test_repair.RepairTests.test_outside_path_rejected_even_if_mapped) ... ok
+test_report_has_no_source_or_digest (test_repair.RepairTests.test_report_has_no_source_or_digest) ... ok
+test_restore_conflict_preserves_newer_work (test_repair.RepairTests.test_restore_conflict_preserves_newer_work) ... ok
+test_stale_after_preview_rejected (test_repair.RepairTests.test_stale_after_preview_rejected) ... ok
+test_stale_scan_digest_rejected (test_repair.RepairTests.test_stale_scan_digest_rejected) ... ok
+test_symlink_replaced_after_scan (test_repair.RepairTests.test_symlink_replaced_after_scan) ... ok
+test_tls_literal_suggestion_only (test_repair.RepairTests.test_tls_literal_suggestion_only) ... ok
+test_complete_loopback_repair_backup_reverify_restore (test_repair_transport.RepairTransportTests.test_complete_loopback_repair_backup_reverify_restore) ... ok
+test_demo_editor_blocked (test_repair_transport.RepairTransportTests.test_demo_editor_blocked) ... ok
+test_large_valid_draft_transport (test_repair_transport.RepairTransportTests.test_large_valid_draft_transport) ... ok
+test_selection_invalidates_editor (test_repair_transport.RepairTransportTests.test_selection_invalidates_editor) ... ok
+test_browser_no_native_invalid_path (test_transport.TransportTests.test_browser_no_native_invalid_path) ... ok
+test_native_picker_legacy_enum_and_failure (test_transport.TransportTests.test_native_picker_legacy_enum_and_failure) ... ok
+test_only_bundled_assets_and_methods (test_transport.TransportTests.test_only_bundled_assets_and_methods) ... ok
+test_page_session_and_real_folder_scan_export (test_transport.TransportTests.test_page_session_and_real_folder_scan_export) ... ok
+test_real_zip_selection_and_scan (test_transport.TransportTests.test_real_zip_selection_and_scan) ... ok
+test_requires_token_origin_and_host (test_transport.TransportTests.test_requires_token_origin_and_host) ... ok
+test_synthetic_demo (test_transport.TransportTests.test_synthetic_demo) ... ok
+test_advisory_reject_invalid_snapshot (test_verification_v03.VerificationTests.test_advisory_reject_invalid_snapshot) ... ok
+test_dependency_inventory_and_matches (test_verification_v03.VerificationTests.test_dependency_inventory_and_matches) ... ok
+test_desktop_snapshot_load_clear (test_verification_v03.VerificationTests.test_desktop_snapshot_load_clear) ... ok
+test_incomplete_js_keeps_prior_findings (test_verification_v03.VerificationTests.test_incomplete_js_keeps_prior_findings) ... ok
+test_large_dependency_file_marked_partial (test_verification_v03.VerificationTests.test_large_dependency_file_marked_partial) ... ok
+test_library_calls_review_not_exploitability (test_verification_v03.VerificationTests.test_library_calls_review_not_exploitability) ... ok
+test_literal_redaction (test_verification_v03.VerificationTests.test_literal_redaction) ... ok
+test_new_js_review_rules (test_verification_v03.VerificationTests.test_new_js_review_rules) ... ok
+test_no_snapshot_means_not_checked (test_verification_v03.VerificationTests.test_no_snapshot_means_not_checked) ... ok
+test_node_lock_versions_and_urls (test_verification_v03.VerificationTests.test_node_lock_versions_and_urls) ... ok
+test_open_permission_policy_contextual_review (test_verification_v03.VerificationTests.test_open_permission_policy_contextual_review) ... ok
+test_partial_score_preserves_other_language_evidence (test_verification_v03.VerificationTests.test_partial_score_preserves_other_language_evidence) ... ok
+test_python_explicit_security_configuration (test_verification_v03.VerificationTests.test_python_explicit_security_configuration) ... ok
+test_python_safe_config_no_match (test_verification_v03.VerificationTests.test_python_safe_config_no_match) ... ok
+test_range_only_and_withdrawn_not_reported_as_clear (test_verification_v03.VerificationTests.test_range_only_and_withdrawn_not_reported_as_clear) ... ok
+test_script_comments_strings_and_multiline (test_verification_v03.VerificationTests.test_script_comments_strings_and_multiline) ... ok
+test_script_regex_not_match (test_verification_v03.VerificationTests.test_script_regex_not_match) ... ok
+test_zip_dependency_inventory_no_extraction (test_verification_v03.VerificationTests.test_zip_dependency_inventory_no_extraction) ... ok
+test_cloudflare_query_review_not_bound_query (test_verification_v04.V04Tests.test_cloudflare_query_review_not_bound_query) ... ok
+test_credential_like_phrase_still_flagged (test_verification_v04.V04Tests.test_credential_like_phrase_still_flagged) ... ok
+test_eight_suggestion_families (test_verification_v04.V04Tests.test_eight_suggestion_families) ... ok
+test_jsx_quoted_attributes_and_raw_html (test_verification_v04.V04Tests.test_jsx_quoted_attributes_and_raw_html) ... ok
+test_known_partial_scope_retains_score_and_flag_penalty (test_verification_v04.V04Tests.test_known_partial_scope_retains_score_and_flag_penalty) ... ok
+test_large_source_not_mapped_for_editor (test_verification_v04.V04Tests.test_large_source_not_mapped_for_editor) ... ok
+test_literal_cookie_settings_and_unicode_offsets (test_verification_v04.V04Tests.test_literal_cookie_settings_and_unicode_offsets) ... ok
+test_long_line_minified_lockfile_inventory (test_verification_v04.V04Tests.test_long_line_minified_lockfile_inventory) ... ok
+test_new_flags_shown_before_save (test_verification_v04.V04Tests.test_new_flags_shown_before_save) ... ok
+test_new_lexical_issue_blocks_save (test_verification_v04.V04Tests.test_new_lexical_issue_blocks_save) ... ok
+test_nonmatching_or_ambiguous_suggestions_refused (test_verification_v04.V04Tests.test_nonmatching_or_ambiguous_suggestions_refused) ... ok
+test_patch_preview_and_restore_tsx (test_verification_v04.V04Tests.test_patch_preview_and_restore_tsx) ... ok
+test_react_jsx_text_multiline_attributes_templates (test_verification_v04.V04Tests.test_react_jsx_text_multiline_attributes_templates) ... ok
+test_template_interpolation_scanned_but_raw_text_ignored (test_verification_v04.V04Tests.test_template_interpolation_scanned_but_raw_text_ignored) ... ok
+test_truncated_finding_score_withheld (test_verification_v04.V04Tests.test_truncated_finding_score_withheld) ... ok
+test_unbalanced_jsx_diagnostic_line (test_verification_v04.V04Tests.test_unbalanced_jsx_diagnostic_line) ... ok
+test_unknown_inventory_score_withheld (test_verification_v04.V04Tests.test_unknown_inventory_score_withheld) ... ok
+
+----------------------------------------------------------------------
+Ran 126 tests in 6.944s
+
+OK
+UI logic + real HTTP engine passed (DOM test double, not visual rendering).
+Offline mobile report viewer: schema, bounds, text-only rendering and clear passed.
+
+Desktop entrypoint self-test passed (headless, no GUI).
+Extracted Debian CLI / headless desktop self-test and temporary per-user install/uninstall verified; backups retained.
+Actual Chromium UI tests were attempted but no working Chromium executable (system or Playwright bundle) was installed in the authoring environment. No graphical assertion was reached.
+Pending: GitHub workflow execution, actual OS-level Debian install, Windows compiled GUI/installer, signatures, Android APK, independent review.

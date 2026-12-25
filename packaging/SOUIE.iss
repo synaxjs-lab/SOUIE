@@ -2,6 +2,9 @@
 #define MyAppName "SOUIE"
 #define MyAppVersion "1.0.0"
 [Setup]
+DisableWelcomePage=no
+LicenseFile=..\LICENSE
+DisableDirPage=no
 AppId={{7C2B2C00-3442-4F5D-914A-29D7B5C2E010}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}

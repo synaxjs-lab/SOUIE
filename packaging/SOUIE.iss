@@ -5,7 +5,10 @@
 AppId={{7C2B2C00-3442-4F5D-914A-29D7B5C2E010}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
-AppPublisher=SOUIE
+AppPublisher=Smondal
+AppCopyright=Copyright (C) 2026 Smondal
+VersionInfoCompany=SOUIE
+VersionInfoCopyright=Copyright (C) 2026 Smondal
 DefaultDirName={localappdata}\SOUIE\native
 DefaultGroupName=SOUIE
 PrivilegesRequired=lowest
